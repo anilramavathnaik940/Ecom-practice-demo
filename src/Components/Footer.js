@@ -8,9 +8,9 @@ const Footer = () => {
     return(
         <div className="fluid-container bg-dark" style={{borderRadius:"10px"}}>
             <Container>
-                <Row className="pt-3">
+                <Row className="pt-1">
 
-                    <Col xs="6" lg="3" md="3" className="pt-2">
+                    <Col xs="6" lg="3" md="6" className="pt-2">
                         <div className="m-3" style={{display:"flex",flexDirection:"column",marginTop:"3px"}}>
 
                             <div style={{display:"flex",alignItems:"center",marginTop:"1px"}}>
@@ -27,7 +27,7 @@ const Footer = () => {
                         
                     </Col>
 
-                    <Col xs="6" lg="3" md="4" sm="6" className="pt-3">
+                    <Col xs="6" lg="3" md="6" sm="6" className="pt-3">
                         <div style={{display:"flex",flexDirection:"column"}}>
                             <h3 className="text-white">Top Categories</h3>
                             <ul>
@@ -39,7 +39,7 @@ const Footer = () => {
                         </div>
                     </Col>
 
-                    <Col xs="6" lg="3" md="4" sm="6" className="pt-3">
+                    <Col xs="6" lg="3" md="6" sm="6" className="pt-3">
                         <div style={{display:"flex",flexDirection:"column",alignItems:"flex-start"}}>
                             
                             <h3 className="text-white m-2">Useful Links</h3>
@@ -53,7 +53,7 @@ const Footer = () => {
                         </div>
                     </Col>
 
-                    <Col xs="6" lg="3" md="4" sm="6" className="pt-3">
+                    <Col xs="6" lg="3" md="6" sm="6" className="pt-3">
                         
                         <div style={{display:"flex",flexDirection:"column",alignItems:"center"}}>
                         

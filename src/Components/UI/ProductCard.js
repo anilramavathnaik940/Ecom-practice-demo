@@ -23,7 +23,7 @@ const ProductCard = ({item}) => {
             id:item.id,
             name:item.name,
             price:item.price,
-            image:item.imageUrl,
+            imageUrl:item.imageUrl,
 
         }));
         toast.success("Product added successfully")

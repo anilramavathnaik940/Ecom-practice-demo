@@ -1,0 +1,13 @@
+
+.icons {
+    display: flex;
+    background-color: aliceblue;
+    align-items: center;
+    justify-content: space-around;
+}
+
+.star_icons {
+    color: coral;
+    font-size: 15px;
+    column-gap: 5px;
+}

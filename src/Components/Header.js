@@ -1,13 +1,15 @@
 import React from "react";
 import "./Header.css";
 
-import { NavLink } from "react-router-dom";
+import { NavLink, Link} from "react-router-dom";
 import {motion} from "framer-motion"
-
+import { useNavigate } from "react-router-dom";
 import  {FaShoppingCart, FaHeart, FaShoppingBag} from "react-icons/fa"
 import {AiOutlineMenu} from "react-icons/ai";
 
 import { useSelector } from "react-redux/es/exports";
+import useAuth from "../custom-hooks/UserAuth";
+
 
 const nav__link = [
     {
@@ -29,6 +31,15 @@ const nav__link = [
 
 const Header = () => {
     const totalQuantity = useSelector(state => state.cart.totalQuantity);
+
+    const navigate = useNavigate();
+    
+    const goToShoppingBag = () => {
+        navigate("/cart")
+    }
+
+    const{currentUser} = useAuth();
+
     return(
         <header className="header">
             <div className="container">
@@ -68,15 +79,25 @@ const Header = () => {
                                 <span className="badge">1</span>
                             </span>
 
-                            <span className="cart__icon">
+                            <span className="cart__icon" onClick={goToShoppingBag}>
                                 <FaShoppingBag style={{color:"blue"}}/>
                                 <span className="badge">{totalQuantity}</span>
                             </span>
 
-                            <span className="fav__icon">
+                            <div className="fav__icon" style={{display:"flex",alignItems:"center",justifyContent:"space-around"}}>
                                 
-                                <motion.img whileTap={{scale:1.7}} src="https://cdn.pixabay.com/photo/2017/11/10/05/48/user-2935527__340.png" alt="avatar" style={{height:"50px",width:"50px",borderRadius:"50px"}} />
-                            </span>
+                                <motion.img whileTap={{scale:1.3}} src={currentUser ? currentUser.photoURL:"https://cdn.pixabay.com/photo/2017/11/10/05/48/user-2935527__340.png" } alt="avatar" style={{height:"50px",width:"50px",borderRadius:"50px"}} />
+                                
+                                <div>
+                                    {
+                                        currentUser ? <h6>LogOut</h6> : <div>
+                                            <Link to="/signup">SignUp</Link>
+                                            <Link to="/login">Login</Link>
+                                        </div>
+                                    }
+                                </div>
+                            
+                            </div>
 
 
                         </div>

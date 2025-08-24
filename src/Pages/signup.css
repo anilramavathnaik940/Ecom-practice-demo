@@ -1,0 +1,5 @@
+.auth_form input[type='file'] {
+    color: white;
+    font-size: 30px;
+    cursor: pointer;
+}

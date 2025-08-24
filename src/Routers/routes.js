@@ -11,7 +11,7 @@ import CheckOut from "..//Pages/CheckOut";
 import SignUp from "..//Pages/SignUp";
 import Login from "..//Pages/Login";
 import Productdetails from "..//Pages/ProductDetails";
-
+import Protected from "./Protectedroutes";
 
 const Router = () => {
     return(
@@ -21,7 +21,11 @@ const Router = () => {
             <Route path="/shop/:id" element={<Productdetails/>} />
             <Route path="/cart" element={<Cart />} />
             <Route path="/login" element={<Login />} />
-            <Route path="/checkout" element={<CheckOut />} />
+            <Route path="/checkout" element={
+                <Protected>
+                    <CheckOut />
+                </Protected>
+            } />
             <Route path="/signup" element={<SignUp />} />
 
         </Routes>
